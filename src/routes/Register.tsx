@@ -1,4 +1,7 @@
 import { Link } from "@tanstack/react-router";
+import { Button } from "@/components/ui/button";
+import { RegisterForm } from "@/components/forms/RegisterForm";
+
 export function Register() {
   return (
     <div className="min-h-screen flex items-center justify-center bg-zinc-950 p-4">
@@ -13,72 +16,7 @@ export function Register() {
           </p>
         </div>
         {/* Form */}
-        <form className="flex flex-col gap-4 mb-6">
-          {/* Email Field */}
-          <div className="flex flex-col gap-1.5">
-            <label
-              htmlFor="email"
-              className="text-sm font-medium text-zinc-300"
-            >
-              Email
-            </label>
-            <input
-              id="email"
-              type="email"
-              placeholder="you@example.com"
-              className="input"
-            />
-          </div>
-          {/* Full Name Field */}
-          <div className="flex flex-col gap-1.5">
-            <label
-              htmlFor="fullName"
-              className="text-sm font-medium text-zinc-300"
-            >
-              Full Name
-            </label>
-            <input
-              id="fullName"
-              type="text"
-              placeholder="John Doe"
-              className="input"
-            />
-          </div>
-          {/* Password Field */}
-          <div className="flex flex-col gap-1.5">
-            <label
-              htmlFor="password"
-              className="text-sm font-medium text-zinc-300"
-            >
-              Password
-            </label>
-            <input
-              id="password"
-              type="password"
-              placeholder="Create a password"
-              className="input"
-            />
-          </div>
-          {/* Confirm Password Field */}
-          <div className="flex flex-col gap-1.5">
-            <label
-              htmlFor="confirmPassword"
-              className="text-sm font-medium text-zinc-300"
-            >
-              Confirm Password
-            </label>
-            <input
-              id="confirmPassword"
-              type="password"
-              placeholder="Confirm your password"
-              className="input"
-            />
-          </div>
-          {/* Sign Up Button */}
-          <button type="submit" className="btn btn-primary w-full py-2.5 mt-2">
-            Sign Up
-          </button>
-        </form>
+        <RegisterForm />
         {/* Divider */}
         <div className="flex items-center gap-3 my-4">
           <div className="flex-1 h-px bg-zinc-800" />
@@ -86,9 +24,9 @@ export function Register() {
           <div className="flex-1 h-px bg-zinc-800" />
         </div>
         {/* Google OAuth Button */}
-        <button
-          type="button"
-          className="btn btn-secondary w-full py-2.5 flex items-center justify-center gap-2"
+        <Button
+          variant={"outline"}
+          className="w-full py-2.5 flex items-center justify-center gap-2"
         >
           <svg className="w-5 h-5" viewBox="0 0 24 24">
             <path
@@ -109,7 +47,7 @@ export function Register() {
             />
           </svg>
           Sign up with Google
-        </button>
+        </Button>
         {/* Footer Link */}
         <p className="text-sm text-zinc-400 text-center mt-6">
           Already have an account?{" "}

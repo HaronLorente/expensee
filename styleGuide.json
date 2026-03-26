@@ -1,0 +1,204 @@
+{
+  "name": "AtumDeck Theme Style Guide",
+  "version": "1.0.0",
+  "description": "Visual and technical style guide for dark-themed web applications inspired by AtumDeck.",
+
+  "system": {
+    "mode": "dark",
+    "fontFamily": {
+      "primary": "Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif"
+    },
+    "designTokens": {
+      "radius": "0.375rem / 4px",
+      "spacingUnit": "0.25rem",
+      "opacityLevels": {
+        "textMuted": "0.65",
+        "borderSubtle": "0.1"
+      }
+    }
+  },
+
+  "colors": {
+    "background": {
+      "base": {
+        "value": "#09090b",
+        "tailwindClass": "bg-zinc-950",
+        "description": "Main application background"
+      },
+      "sidebar": {
+        "value": "#09090b",
+        "tailwindClass": "bg-zinc-950",
+        "description": "Sidebar container background"
+      },
+      "surface": {
+        "value": "#121214",
+        "tailwindClass": "bg-zinc-900",
+        "description": "Card and section backgrounds (slightly lighter)"
+      },
+      "sidebarItemActive": {
+        "value": "#18181b",
+        "tailwindClass": "bg-zinc-900",
+        "description": "Background for selected items in sidebar"
+      }
+    },
+    "foreground": {
+      "primary": {
+        "value": "#fafafa",
+        "tailwindClass": "text-white",
+        "description": "Headings, primary actions"
+      },
+      "secondary": {
+        "value": "#f4f4f5",
+        "tailwindClass": "text-zinc-100",
+        "description": "Standard body text"
+      },
+      "muted": {
+        "value": "#a1a1aa",
+        "tailwindClass": "text-zinc-400",
+        "description": "Meta data, timestamps, disabled states"
+      },
+      "subtle": {
+        "value": "#71717a",
+        "tailwindClass": "text-zinc-500",
+        "description": "Ghost text, secondary metadata"
+      }
+    },
+    "borders": {
+      "default": {
+        "value": "#27272a",
+        "tailwindClass": "border-zinc-800",
+        "description": "Standard component borders"
+      },
+      "focus": {
+        "value": "#3f3f46",
+        "tailwindClass": "ring-[1px] ring-zinc-700/50 focus-visible:ring-zinc-600",
+        "description": "Focus rings for inputs"
+      }
+    },
+    "brand": {
+      "primary": {
+        "value": "#3b82f6",
+        "tailwindClass": "text-blue-500 bg-blue-500",
+        "description": "Primary toggle switch and active links"
+      },
+      "accentBadge": {
+        "value": "#ca8a04",
+        "tailwindClass": "bg-yellow-600 text-white",
+        "description": "Pill badges (e.g., 'New', 'Medium')"
+      }
+    },
+    "statusColors": {
+      "High": {
+        "bg": "bg-red-500/15",
+        "text": "text-red-400",
+        "border": "border-red-500/20"
+      },
+      "Medium": {
+        "bg": "bg-yellow-500/15",
+        "text": "text-yellow-500",
+        "border": "border-yellow-500/20"
+      },
+      "Low": {
+        "bg": "bg-emerald-500/15",
+        "text": "text-emerald-500",
+        "border": "border-emerald-500/20"
+      }
+    }
+  },
+
+  "components": {
+    "button": {
+      "baseStyles": {
+        "fontFamily": "inherit",
+        "fontWeight": "500",
+        "transition": "all 150ms ease",
+        "borderRadius": "0.375rem"
+      },
+      "variants": {
+        "primary": {
+          "background": "bg-zinc-800",
+          "textColor": "text-white",
+          "hoverBg": "hover:bg-zinc-700",
+          "activeRing": "focus-visible:ring-zinc-500"
+        },
+        "secondary": {
+          "background": "bg-transparent",
+          "border": "border border-zinc-800",
+          "textColor": "text-zinc-300",
+          "hoverBg": "hover:bg-zinc-900/40 hover:text-white"
+        },
+        "ghost": {
+          "background": "transparent",
+          "textColor": "text-zinc-400",
+          "hoverText": "hover:text-white"
+        }
+      }
+    },
+    "input": {
+      "baseStyles": {
+        "background": "bg-zinc-900/50",
+        "border": "border border-zinc-800",
+        "textColor": "text-zinc-100",
+        "placeholder": "text-zinc-600"
+      },
+      "focusStyles": {
+        "background": "bg-zinc-900",
+        "border": "border border-zinc-700 ring-offset-zinc-950",
+        "ring": "ring-1"
+      }
+    },
+    "card": {
+      "baseStyles": {
+        "background": "bg-transparent",
+        "padding": "px-4 py-2",
+        "border": "border border-zinc-800/30"
+      },
+      "elevation": {
+        "description": "Cards rely on subtle borders rather than solid backgrounds to create depth in the grid."
+      }
+    },
+    "badge": {
+      "baseStyles": {
+        "borderRadius": "9999px",
+        "padding": "inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-semibold transition-colors focus:outline-none focus:ring-2 focus:ring-zinc-400 focus:ring-offset-2"
+      },
+      "textColor": {
+        "value": "bg-zinc-800/50",
+        "tailwindClass": "border border-zinc-700 bg-white/5 text-zinc-300 shadow-sm",
+        "description": "Pill badges (e.g., 'High', 'Private')"
+      }
+    },
+    "avatar": {
+      "size": {
+        "small": "w-6 h-6",
+        "medium": "w-8 h-8"
+      },
+      "border": "border border-zinc-700 bg-transparent",
+      "layout": "flex flex-wrap gap-2 overflow-hidden rounded-full"
+    },
+    "progress": {
+      "bar": {
+        "height": "h-1.5 w-full rounded-full bg-zinc-800",
+        "fill": "bg-zinc-500"
+      }
+    }
+  },
+
+  "uiPatterns": [
+    {
+      "pattern": "Sidebar Navigation",
+      "implementation": "Use flex-col. Active items should have a bg-zinc-900 and white text. Inactive items should be text-zinc-500. Add a small colored dot (status) next to recent projects.",
+      "cssSnippet": ".sidebar-item.active { background-color: #18181b; color: white; }"
+    },
+    {
+      "pattern": "Kanban Card",
+      "implementation": "Cards should be transparent backgrounds with a subtle border. Use flex-col for internal layout: Badge (top), Content, Meta (bottom).",
+      "cssSnippet": ".kanban-card { @apply flex flex-col gap-3 p-4 border border-zinc-800/50 rounded-md hover:border-zinc-700 transition-colors; }"
+    },
+    {
+      "pattern": "Search Input in Sidebar",
+      "implementation": "Dark input field with transparent background. Icon on left (search icon). Clear button on right.",
+      "cssSnippet": ".search-input { @apply bg-zinc-900/50 border border-zinc-800 text-sm focus-visible:ring-1 ring-zinc-600; }"
+    }
+  ]
+}
